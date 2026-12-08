@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* AquaGrid subtle architectural hydro-grid backdrop */
+.aquagrid-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .aquagrid-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+}
+
+@keyframes aquagridDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes aquagridDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, 28px, 0) scale(1.08);
+  }
+}
+
+@keyframes aquagridWaveSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes aquagridRipple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes aquagridRise {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, -140px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-aquagrid-drift-a {
+  animation: aquagridDriftA 22s ease-in-out infinite;
+}
+
+.animate-aquagrid-drift-b {
+  animation: aquagridDriftB 26s ease-in-out infinite;
+}
+
+.animate-aquagrid-wave-slow {
+  animation: aquagridWaveSlide 28s linear infinite;
+}
+
+.animate-aquagrid-wave-slower {
+  animation: aquagridWaveSlide 42s linear infinite reverse;
+}
+
+.animate-aquagrid-ripple {
+  animation: aquagridRipple 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-aquagrid-rise {
+  animation: aquagridRise 11s ease-in-out infinite;
+}
+
+/* Recharts Deep Ocean Theme Calibration */
+.dark .recharts-cartesian-axis-tick-value {
+  fill: #bae6fd;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: rgba(125, 211, 252, 0.16);
+}
+
+.dark .recharts-default-tooltip {
+  background-color: rgba(4, 24, 51, 0.96) !important;
+  border: 1px solid rgba(125, 211, 252, 0.25) !important;
+  border-radius: 0.625rem !important;
+  color: #f0f9ff !important;
+}
+
+.dark .recharts-tooltip-label {
+  color: #7dd3fc !important;
+  font-weight: 600;
+}
+
+.dark .recharts-tooltip-item {
+  color: #e0f2fe !important;
+}
+
+.dark .recharts-legend-item-text {
+  color: #e0f2fe !important;
+}
+
+

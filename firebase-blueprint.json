@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated private user identity document containing email and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["citizen", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "CitizenProfile": {
+      "title": "CitizenProfile",
+      "description": "Public non-PII citizen conservation profile for Jabalpur leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 60 },
+        "ward": { "type": "string", "maxLength": 60 },
+        "conservationScore": { "type": "integer" },
+        "waterSavedLiters": { "type": "integer" },
+        "badges": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ward", "conservationScore", "waterSavedLiters", "badges", "updatedAt"]
+    },
+    "LeakageReport": {
+      "title": "LeakageReport",
+      "description": "Citizen-submitted pipeline leakage or water supply disruption report in Jabalpur.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterLabel": { "type": "string", "maxLength": 60 },
+        "ward": { "type": "string", "maxLength": 60 },
+        "locality": { "type": "string", "maxLength": 80 },
+        "issueType": { "type": "string", "enum": ["leakage", "low_pressure", "contamination", "burst"] },
+        "severity": { "type": "string", "enum": ["nominal", "warning", "critical"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "photoName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["reported", "dispatched", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reporterLabel", "ward", "locality", "issueType", "severity", "description", "lat", "lng", "status", "createdAt", "updatedAt"]
+    },
+    "WaterUsageLog": {
+      "title": "WaterUsageLog",
+      "description": "Daily household water consumption log for a citizen.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateStr": { "type": "string", "maxLength": 20 },
+        "litersUsed": { "type": "number" },
+        "householdSize": { "type": "integer" },
+        "ward": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "dateStr", "litersUsed", "householdSize", "ward", "createdAt"]
+    },
+    "RainwaterPlan": {
+      "title": "RainwaterPlan",
+      "description": "Saved rainwater harvesting roof calculation for Jabalpur.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ward": { "type": "string", "maxLength": 60 },
+        "roofAreaSqm": { "type": "number" },
+        "estimatedAnnualLiters": { "type": "integer" },
+        "estimatedCostInr": { "type": "integer" },
+        "annualSavingsInr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ward", "roofAreaSqm", "estimatedAnnualLiters", "estimatedCostInr", "annualSavingsInr", "createdAt"]
+    },
+    "WardAlert": {
+      "title": "WardAlert",
+      "description": "Municipal supply interruption or maintenance notice.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "maxLength": 120 },
+        "titleHi": { "type": "string", "maxLength": 160 },
+        "ward": { "type": "string", "maxLength": 60 },
+        "severity": { "type": "string", "enum": ["nominal", "warning", "critical"] },
+        "category": { "type": "string", "enum": ["shortage", "maintenance", "excess_usage", "emergency"] },
+        "messageEn": { "type": "string", "maxLength": 360 },
+        "messageHi": { "type": "string", "maxLength": 420 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleHi", "ward", "severity", "category", "messageEn", "messageHi", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII isolated per user."
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/CitizenProfile" },
+      "description": "Public citizen conservation scores and badges."
+    },
+    "/leakageReports/{reportId}": {
+      "schema": { "$ref": "#/entities/LeakageReport" },
+      "description": "Citizen leakage reports and municipal repair tracking."
+    },
+    "/usageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterUsageLog" },
+      "description": "Private citizen daily consumption entries."
+    },
+    "/rainwaterPlans/{planId}": {
+      "schema": { "$ref": "#/entities/RainwaterPlan" },
+      "description": "Saved rainwater harvesting plans per citizen."
+    },
+    "/wardAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/WardAlert" },
+      "description": "Jabalpur supply alerts and Ramnagara maintenance updates."
+    }
+  }
+}

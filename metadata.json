@@ -1,0 +1,6 @@
+{
+  "name": "AquaGrid — Jabalpur Water Security",
+  "description": "Smart water supply monitoring, consumption analytics, leakage reporting, rainwater harvesting, and AI-powered conservation platform for Jabalpur.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
